@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <h2 style="text-align: center"><b>STUDENT DETAILS<b></h2><br>
+    <div style="width: 50%;margin: auto;border: 1px solid #ccc;padding: 20px;border-radius: 8px;">
+      <p>Name: {{ selected.name }}</p><br>
+      <p>Student ID: {{ selected.student_id }}</p><br>
+      <p>Date:{{ selected.date }}</p><br>
+      <p>Present:{{selected.is_present}}</p><br>
+    <a href="{% url 'editpage' selected.id %}" style="padding: 8px 12px; background: orange;  color:white; text-decoration:none; border-radius:5px;">Edit</a>
+    <a href="{% url 'deletepage' selected.id %}" style="padding: 8px 12px; background: red;  color:white; text-decoration:none; border-radius:5px;">Delete</a>
+    <a href="{% url 'indexpage' %}"  style="padding: 8px 12px; background: blue;  color:white; text-decoration:none; border-radius:5px;">Back to list</a>
+      </div>
+  </body>
+</html>

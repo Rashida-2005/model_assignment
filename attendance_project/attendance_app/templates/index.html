@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Table</title>
+      <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+<h1 style="text-align:center; color:darkblue;">Student Attendance</h1>
+<div style="text-align:center; margin:20px;">
+    <a href="form" style="padding: 8px 12px; background:green;  color:white; text-decoration:none; border-radius:5px;">Add Record</a>
+</div>
+<table border="1" cellspacing="0" cellpadding="10" style="width:80%; margin:auto; border-collapse:collapse; text-align:center;">
+    <tr style="background:lightgray;">
+        <th>#</th>
+        <th>Name</th>
+        <th>Student ID</th>
+        <th>Date</th>
+        <th>Present?</th>
+        <th></th>
+    </tr>
+    {% for student in student_records %}
+    <tr>
+        <td>{{ student.id }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.student_id }}</td>
+        <td>{{ student.date }}</td>
+        <td>{{ student.is_present }}</td>
+        <td>
+            <a href="{% url 'detailpage' student.id %}" style="color:blue; text-decoration:none;">View</a> 
+            <a href="{% url 'editpage' student.id %}" style="color:orange; text-decoration:none;">Edit</a> 
+            <a href="{% url 'deletepage' student.id %}" style="color:red; text-decoration:none;">Delete</a>
+        </td>
+        
+    </tr>
+    {% endfor %}
+</table>
+</div>
+</body>
+</html>
